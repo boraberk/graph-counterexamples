@@ -1,0 +1,12 @@
+{
+  "challenge_module": "GammaThetaChallenge",
+  "solution_module": "GammaThetaSolution",
+  "theorem_names": [
+    "EternalDomination.gamma_theta_conjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

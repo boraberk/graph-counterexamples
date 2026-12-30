@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LabordeChallenge",
+  "solution_module": "LabordeSolution",
+  "theorem_names": [
+    "LabordePayanXuong.laborde_payan_xuong_conjecture.variants.oriented",
+    "LabordePayanXuong.laborde_payan_xuong_conjecture",
+    "LabordePayanXuong.directed_path_partition_conjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

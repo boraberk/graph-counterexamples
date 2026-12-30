@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: 'A counterexample to the Gamma-Theta conjecture on eternal domination'
+  description: >-
+    A proof that the Gamma-Theta conjecture is false. The conjecture said that a finite graph G whose
+    domination number equals its eternal domination number has eternal domination number equal to its clique
+    cover number. Following Adamczewski and Klostermeyer, the counterexample is the complement of the
+    Berlekamp-van Lint-Seidel graph, the strongly regular graph with parameters (243, 22, 1, 2): its
+    domination number and its eternal domination number are 3, and its clique cover number is larger than 3.
+  authors:
+  - Bora Berk Akdeniz
+  license: Apache-2.0
+  responsible_maintainers:
+  - Bora Berk Akdeniz
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C69'
+  - '05C15'
+  - '05E30'
+sources:
+- title: 'A Counterexample to an Eternal Domination Conjecture'
+  authors:
+  - Tom Adamczewski
+  - William F. Klostermeyer
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/2609.11500
+  note: >-
+    Source of the counterexample; a preprint that has not been refereed as far as we know. The paper finds the
+    value 3 of the eternal domination number by a computer check over all dominating sets of size 3. The Lean
+    proof replaces that check by an argument that uses only the strong regularity and the Cayley graph
+    structure. The paper gives the lower bound 6 for the clique cover number; the Lean proof shows only that
+    it is larger than 3, which is enough.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: >-
+    The definitions and the statements are copied from Formal Conjectures (pull request 12906), where the
+    counterexample is stated without proof.
+- id: https://github.com/google-deepmind/formal-papers-2026/tree/main/arxiv/2609.11500
+  relationship: independent
+  note: >-
+    An earlier Lean formalization of the whole paper by Google DeepMind (December 2026), including the bound 6
+    and a proof of the defence step without enumeration. It treats its own statement of the conjecture. We
+    found it after our proof was written, have not built it, and use nothing from it.
+status:
+  scope: >-
+    The compared theorem is the negation of the conjecture. The lower bound 6 for the clique cover number
+    given in the paper is not formalized. No claim that the counterexample is smallest.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude (Anthropic)
+    framework: Claude Code
+    tool_setup: >-
+      Claude wrote the Lean statements and proofs, and the definitions that Formal Conjectures did not already
+      have, working from the paper, under the direction of the author. The counterexample was first recomputed
+      with a Python script.
+fidelity:
+  divergences: []
+review:
+  status: agent-reviewed
+  notes: >-
+    The Lean statements were reviewed by an automated reviewer in Formal Conjectures pull request 12906, which
+    found them faithful to the source. The Lean proofs have been checked by Lean, not by an independent human
+    reader.
+alignment:
+  namespace: EternalDomination
+  statements:
+  - source: 'arXiv:2609.11500, main result (Gamma-Theta conjecture refuted)'
+    lean: EternalDomination.gamma_theta_conjecture
+    module: GammaThetaSolution
+    status: proved
